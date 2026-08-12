@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ruang Siti Hasna ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HALAMAN PEMBUKA
+    ========================== -->
+
+    <div id="welcome-screen">
+
+        <div class="welcome-card">
+
+            <div class="welcome-icon">✨</div>
+
+            <span>haiii</span>
+
+            <h1>Selamat Datang di Ruangku</h1>
+
+            <p>
+                Langkah kecil untuk mengenal lebih dekat.
+            </p>
+
+            <button id="start-btn">
+                <span>Mulai Menjelajah</span>
+                <span class="arrow">→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         ISI WEBSITE
+    ========================== -->
+
+    <main id="main-content">
+
+        <!-- PROFILE -->
+
+        <section class="card profile-card">
+
+            <div class="profile-header">
+
+                <img
+                    src="hasna.jpg.png"
+                    alt="Siti Hasna"
+                    class="profile-img">
+
+                <div>
+
+                    <h2>Siti Hasna</h2>
+
+                    <p>
+                        Welcome to my personal space ♡
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="https://instagram.com/hssnaamiinh_"
+                target="_blank"
+                class="instagram">
+
+                ♡ @hssnaamiinh_
+
+            </a>
+
+        </section>
+
+
+        <!-- TENTANG SAYA -->
+
+        <section class="card">
+
+            <div class="section-title">
+
+                <span>🌷</span>
+
+                <h2>Tentang Saya</h2>
+
+                <p>Mengenal lebih dekat</p>
+
+            </div>
+
+
+            <div class="about">
+
+                <img
+                    src="hasna.jpg.png"
+                    alt="Foto Siti Hasna"
+                    class="about-img">
+
+                <p>
+                    Halo! Saya Siti Hasna.
+                    Saya seorang yang menyukai musik,
+                    film, dan berbagi hal-hal positif.
+                    Website ini dibuat sebagai ruang
+                    pribadi untuk membagikan beberapa
+                    hal favorit saya.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MUSIK -->
+
+        <section class="card">
+
+            <div class="section-title">
+
+                <span>🎵</span>
+
+                <h2>Favorite Track</h2>
+
+                <p>Ini Abadi — Pamungkas</p>
+
+            </div>
+
+
+            <audio
+                id="mySong"
+                controls
+                loop>
+
+                <source
+                    src="favoritsong.mp3"
+                    type="audio/mpeg">
+
+                Browser tidak mendukung audio.
+
+            </audio>
+
+        </section>
+
+
+        <!-- FILM -->
+
+        <section class="card">
+
+            <div class="section-title">
+
+                <span>🎬</span>
+
+                <h2>Favorite Film</h2>
+
+                <p>Santri Pilihan Bunda</p>
+
+            </div>
+
+
+            <video
+                id="myVideo"
+                controls>
+
+                <source
+                    src="filmfav.mp4"
+                    type="video/mp4">
+
+                Browser tidak mendukung video.
+
+            </video>
+
+        </section>
+
+
+        <!-- FOTO -->
+
+        <section class="card">
+
+            <div class="section-title">
+
+                <span>📸</span>
+
+                <h2>My Photos ♡</h2>
+
+                <p>A little collection of my favorite moments</p>
+
+            </div>
+
+
+            <div class="photo-gallery">
+
+                <img
+                    src="hasna.jpg1.jpg"
+                    alt="Foto Siti Hasna 1">
+
+                <img
+                    src="hasna.jpg2.webp"
+                    alt="Foto Siti Hasna 2">
+
+                <img
+                    src="hasna.jpg3.jpg"
+                    alt="Foto Siti Hasna 3">
+
+               <img
+                    src="hasna.jpg4.webp"
+                    alt="Foto Siti Hasna 4">
+
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            Made with ♡ by Siti Hasna
+        </footer>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        const startBtn =
+            document.getElementById("start-btn");
+
+        const welcome =
+            document.getElementById("welcome-screen");
+
+        const main =
+            document.getElementById("main-content");
+
+        const music =
+            document.getElementById("mySong");
+
+        const video =
+            document.getElementById("myVideo");
+
+
+        /* TOMBOL MASUK */
+
+        startBtn.addEventListener("click", function () {
+
+            welcome.classList.add("hidden");
+
+            main.classList.add("visible");
+
+            music.volume = 0.5;
+
+            music.play().catch(function () {
+
+                console.log(
+                    "Browser memblokir pemutaran otomatis."
+                );
+
+            });
+
+        });
+
+
+        /* SAAT VIDEO DIPUTAR,
+           MUSIK BERHENTI */
+
+        video.addEventListener("play", function () {
+
+            music.pause();
+
+        });
+
+
+        /* SAAT VIDEO DI-PAUSE,
+           MUSIK LANJUT */
+
+        video.addEventListener("pause", function () {
+
+            if (!video.ended) {
+
+                music.play().catch(function () {});
+
+            }
+
+        });
+
+
+        /* SAAT VIDEO SELESAI */
+
+        video.addEventListener("ended", function () {
+
+            music.play().catch(function () {});
+
+        });
+
+    </script>
+
+</body>
+
+</html>
